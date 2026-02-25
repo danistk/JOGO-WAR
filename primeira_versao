@@ -1,0 +1,55 @@
+#include <stdio.h>
+#include <string.h>
+#include <stdlib.h>
+
+
+// DEFINICAO DA STRUCT
+
+#define TAM 50
+struct JOGO_WAR
+{
+   char nome[TAM];
+   char cor[TAM];
+   int tropa;
+};
+int main (){
+// criando o vetor  
+ struct JOGO_WAR dados[5];
+
+ // LENDO E ARMAZENANDO OS DADOS DOS USUARIOS NO VETOR
+int j;
+for ( j = 0; j < 5; j++){
+printf("\n=============================\n");
+printf("--- Cadastrando Territorio %d:  ---\n", j+1); 
+printf("Digite o Nome do territorio:  ");
+fgets(dados[j].nome,TAM,stdin); // LENDO A ENTRADA NA POSICAO DO VETOR
+dados[j].nome[strcspn(dados[j].nome, "\n")] = '\0'; // LIMPANDO O \N DO BUFFER
+
+printf("Digite a cor do Exercito (Ex: Azul, Verde:) ");
+fgets(dados[j].cor,TAM,stdin);
+dados[j].cor[strcspn(dados[j].nome,"\n")] = '\0';
+
+printf("Digite o Numero de tropas: ");
+scanf("%d",&dados[j].tropa);
+getchar();// LIMPANDO O /N DO BUFFER
+}
+
+int i;
+printf("\n=============================\n");
+printf("** Resumo ***");
+
+for (i = 0; i < 5; i ++)
+{
+    printf("\n");
+    printf ("TERRITORIO %d:\n",i+1);
+    printf("\n");
+    printf(" - Nome: %s\n",dados[i].nome);
+    printf("- Cor: %s\n",dados[i].cor);
+    printf ("- Tropas %d\n",dados[i].tropa);
+
+}
+
+
+
+return 0;
+}
